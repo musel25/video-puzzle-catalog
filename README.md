@@ -89,6 +89,8 @@ The newest dated check sets the coverage shown by `list`. Use `show` to see the 
 
 ## Interface for future sweeps
 
+Follow the [discovery rules](AGENTS.md) for each sweep. Start with this catalog and the shared editing library.
+
 Use `list --json` to read candidate IDs, coverage, and the last check date. Import discoveries with stable IDs and a source URL. Append the search results for each known puzzle with `record-coverage`. This makes a sweep retryable and keeps editorial decisions in place.
 
 ## Run the checks
