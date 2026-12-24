@@ -1,0 +1,29 @@
+# Reference unit for a release staged from this repository.
+# See docs/deploy.md for private Studio deployments and rollback.
+[Unit]
+Description=Private puzzle library
+After=network.target
+
+[Service]
+User=puzzle-studio
+Group=puzzle-studio
+WorkingDirectory=/opt/puzzle-studio
+Environment=PUZZLE_DB=/var/lib/puzzle-studio/catalog.sqlite3 PUZZLE_ORIGIN=https://puzzles.musel.dev
+ExecStart=/usr/bin/python3 -B tools/desk.py
+UMask=0077
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/puzzle-studio
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+RestrictSUIDSGID=yes
+ProtectControlGroups=yes
+ProtectKernelTunables=yes
+MemoryMax=3G
+CPUQuota=220%
+
+[Install]
+WantedBy=multi-user.target

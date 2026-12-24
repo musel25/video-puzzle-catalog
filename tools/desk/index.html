@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Puzzle Desk · Studio</title><link rel="icon" href="data:,"><link rel="stylesheet" href="app.css">
+<header><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M2 2H30V30H2Z"/><path fill="#fac36c" d="M11 2L30 11 21 30 2 21Z"/></svg>Puzzle Desk
+<button hidden id="browse" aria-expanded="false" aria-controls="libraryPane">Library</button><a id="studio" href="https://explore.musel.dev/">Studio ↗</a><button id="add" hidden>Add puzzle</button><button id="logout" hidden>Sign out</button></header>
+<p role="alert" id="error"></p>
+<form id="login" hidden><h1>Private library</h1><label>Studio password<input type="password" autocomplete="current-password" required id="password"></label><button class="primary">Sign in</button></form>
+<main hidden>
+<aside id="libraryPane"><div class="filters"><label>Library <span id="total"></span><input type="search" id="search" placeholder="Search library"></label>
+<select id="filter" aria-label="Filter by stage"><option value="">All stages</option></select></div><nav aria-label="Puzzles"></nav></aside>
+<article><small id="category"></small><h1></h1><p id="question"></p>
+<section id="diagram" hidden>
+<svg viewBox="-1 -0.35 8 6.7" role="img" aria-label="Tilted square on a six by six grid">
+<defs><pattern id="grid" width="1" height="1" patternUnits="userSpaceOnUse"><path d="M1 0H0V1" stroke="currentColor" stroke-width=".026" fill="none"/></pattern></defs>
+<path d="M0 0H6V6H0Z" stroke="currentColor" stroke-width=".05" fill="none"/>
+<polygon id="square"/><path d="M0 0H6V6H0Z" fill="url(#grid)"/>
+</svg>
+<div class="controls"><label>Preview<select id="look"><option>Blueprint</option><option>Paper</option><option>Chalk</option></select></label><label>Corner offset <output id="offset"></output><input id="slide" type="range" min="0" max="6" step=".125" value="2"></label></div><p id="boardNote">Name your preferred board in the Studio design review.</p></section>
+<details><summary>Show solution</summary><p id="answer"></p><p id="area"></p><p id="check"></p></details>
+<p id="credit"></p><a id="record" class="primary" href="https://explore.musel.dev/#story/tilted-square">Review &amp; record in Studio ↗</a>
+<form id="edit"><div class="controls"><label>Stage<select id="stage"></select></label><label>Rating<select id="rating"><option value="0">Unrated</option><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></label></div>
+<label>Director notes<textarea rows="3" id="notes" maxlength="5000"></textarea></label><button>Save changes</button> <span role="status" id="saved"></span></form>
+</article></main>
+<dialog><form id="new"><h2>Add puzzle</h2><label>Title<input name="title" required maxlength="140"></label><label>Question<textarea name="puzzle" required rows="5" maxlength="4000"></textarea></label><label>Source link (optional)<input name="url" type="url"></label><p role="alert"></p><button class="primary">Add to inbox</button> <button type="button" id="cancel">Cancel</button></form></dialog>
+<script src="app.js"></script></html>

@@ -1,0 +1,62 @@
+# Reference nginx site for puzzles.musel.dev. Compare with the live file before any change.
+limit_req_zone $binary_remote_addr zone=puzzle_login:1m rate=8r/m;
+
+server {
+    listen 80;
+    listen [::]:80;
+    server_name puzzles.musel.dev;
+    location ^~ /.well-known/acme-challenge/ { root /var/www/html; }
+    location / { return 301 https://puzzles.musel.dev$request_uri; }
+}
+
+server {
+    listen 443 ssl http2;
+    listen [::]:443 ssl http2;
+    server_name puzzles.musel.dev;
+
+    ssl_certificate     /etc/letsencrypt/live/puzzles.musel.dev/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/puzzles.musel.dev/privkey.pem;
+
+    add_header Strict-Transport-Security "max-age=31536000" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header X-Frame-Options "DENY" always;
+    add_header Referrer-Policy "same-origin" always;
+    add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'" always;
+
+    client_max_body_size 2M;
+    proxy_http_version 1.1;
+    proxy_read_timeout 300s;
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+
+    location = /api/login {
+        limit_req zone=puzzle_login burst=6 nodelay;
+        limit_req_status 429;
+        client_max_body_size 8k;
+        proxy_pass http://127.0.0.1:8789;
+    }
+
+    location = /api/logout { proxy_pass http://127.0.0.1:8789; }
+    location ^~ /api/ { return 404; }
+    location = /desk { return 301 /desk/; }
+    location = /desk/session {
+        internal;
+        proxy_pass_request_body off;
+        proxy_set_header Content-Length "";
+        proxy_set_header Authorization "";
+        proxy_pass http://127.0.0.1:8789/api/stories;
+    }
+    location = /desk/library {
+        auth_request /desk/session;
+        proxy_set_header Host puzzles.musel.dev;
+        proxy_set_header X-Desk-Auth 1;
+        proxy_pass http://127.0.0.1:8770/library;
+    }
+    location /desk/ {
+        alias /opt/puzzle-studio/tools/desk/;
+        index index.html;
+    }
+    location / { return 302 https://explore.musel.dev$request_uri; }
+}

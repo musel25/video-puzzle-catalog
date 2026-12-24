@@ -98,3 +98,12 @@ Use `list --json` to read candidate IDs, coverage, and the last check date. Impo
 ```sh
 uv run --locked python -m unittest discover -s tests -v
 ```
+
+## Puzzle Desk
+
+This T3 project owns [discovery](https://puzzles.musel.dev/desk/). Use it for future research and workflow changes. Rank by viewer interest. Keep the source, prior coverage, director rating and production state separate. A familiar question can still make an excellent video.
+
+- The original research CLI uses data/catalog.sqlite3. The web application uses a different schema. Run `uv run --locked python tools/desk.py` for a local Desk at http://127.0.0.1:8770/ with data/desk.sqlite3. Use `--restore data/catalog.sqlite3` only for a new local import. There is no automatic sync.
+- The live catalog is /var/lib/puzzle-studio/catalog.sqlite3. Preserve it. The service runs tools/desk.py with tools/catalog.py. The proxy serves tools/desk/ at /desk/ and uses the Explore login service. A Desk session is local to this hostname. See [nginx](deploy/puzzles.nginx) and [the service](deploy/puzzle-desk.service).
+- Hand a selected ID, question, evidence and director notes to math-puzzles for production. Use [Explore](https://explore.musel.dev/) for reviews. Keep feedback and release decisions in the producing project.
+- Run `uv run --no-project --with pytest pytest -q tests/test_desk.py` for the web tests.
