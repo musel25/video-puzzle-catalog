@@ -1,6 +1,6 @@
 # Video Puzzle Catalog
 
-A story-first catalog of math puzzles and programming challenges for videos.
+A video idea catalog for mathematical discoveries, puzzles and programming challenges. See the [channel references and discovery workflow](AGENTS.md) before starting a sweep.
 
 ## Set up a local catalog
 
