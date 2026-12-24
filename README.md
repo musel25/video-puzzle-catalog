@@ -1,6 +1,6 @@
 # Video Puzzle Catalog
 
-A video idea catalog for mathematical discoveries, puzzles and programming challenges. See the [channel references and discovery workflow](AGENTS.md) before starting a sweep.
+A video idea catalog for mathematical discoveries, puzzles and programming challenges. See the [channel context](docs/context.md) and [discovery pipeline](docs/pipeline.md) before starting a sweep.
 
 ## Set up a local catalog
 
@@ -89,7 +89,7 @@ The newest dated check sets the coverage shown by `list`. Use `show` to see the 
 
 ## Interface for future sweeps
 
-Follow the [discovery rules](AGENTS.md) for each sweep. Start with this catalog and the shared editing library.
+Follow the [discovery pipeline](docs/pipeline.md) for each sweep. Start with this catalog and the shared editing library.
 
 Use `list --json` to read candidate IDs, coverage, and the last check date. Import discoveries with stable IDs and a source URL. Append the search results for each known puzzle with `record-coverage`. This makes a sweep retryable and keeps editorial decisions in place.
 
