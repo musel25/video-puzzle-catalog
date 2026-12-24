@@ -9,15 +9,8 @@
 <aside id="libraryPane"><div class="filters"><label>Library <span id="total"></span><input type="search" id="search" placeholder="Search library"></label>
 <select id="filter" aria-label="Filter by stage"><option value="">All stages</option></select></div><nav aria-label="Puzzles"></nav></aside>
 <article><small id="category"></small><h1></h1><p id="question"></p>
-<section id="diagram" hidden>
-<svg viewBox="-1 -0.35 8 6.7" role="img" aria-label="Tilted square on a six by six grid">
-<defs><pattern id="grid" width="1" height="1" patternUnits="userSpaceOnUse"><path d="M1 0H0V1" stroke="currentColor" stroke-width=".026" fill="none"/></pattern></defs>
-<path d="M0 0H6V6H0Z" stroke="currentColor" stroke-width=".05" fill="none"/>
-<polygon id="square"/><path d="M0 0H6V6H0Z" fill="url(#grid)"/>
-</svg>
-<div class="controls"><label>Preview<select id="look"><option>Blueprint</option><option>Paper</option><option>Chalk</option></select></label><label>Corner offset <output id="offset"></output><input id="slide" type="range" min="0" max="6" step=".125" value="2"></label></div><p id="boardNote">Name your preferred board in the Studio design review.</p></section>
-<details><summary>Show solution</summary><p id="answer"></p><p id="area"></p><p id="check"></p></details>
-<p id="credit"></p><a id="record" class="primary" href="https://explore.musel.dev/#story/tilted-square">Review &amp; record in Studio ↗</a>
+<details><summary>Show solution</summary><p id="answer"></p><p id="check"></p></details>
+<p id="credit"></p>
 <form id="edit"><div class="controls"><label>Stage<select id="stage"></select></label><label>Rating<select id="rating"><option value="0">Unrated</option><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></label></div>
 <label>Director notes<textarea rows="3" id="notes" maxlength="5000"></textarea></label><button>Save changes</button> <span role="status" id="saved"></span></form>
 </article></main>

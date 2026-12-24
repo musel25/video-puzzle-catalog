@@ -46,7 +46,8 @@ def test_add_rejects_duplicate_url(tmp_path):
 def test_review_links():
     page = (desk.WEB / "index.html").read_text()
     assert 'href="https://explore.musel.dev/"' in page
-    assert 'href="https://explore.musel.dev/#story/tilted-square"' in page
+    assert "tilted-square" not in page
+    assert "tilted-square" not in (desk.WEB / "app.js").read_text()
     proxy = (desk.WEB.parents[1] / "deploy/puzzles.nginx").read_text()
     assert "8790" not in proxy
     assert "auth_request /desk/session;" in proxy

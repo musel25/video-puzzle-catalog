@@ -1,6 +1,5 @@
 const $ = selector => document.querySelector(selector)
 const labels = {in_production:'In production',review:'Review',shortlist:'Shortlist',inbox:'Inbox',reserve:'Reserve',existing_pilot:'Pilot',excluded:'Excluded',published:'Published'}
-const pilot = 'tilted-square'
 let rows = [], current, dirty = false
 for (const [key,label] of Object.entries(labels)) {
   $('#filter').add(new Option(label,key))
@@ -55,17 +54,14 @@ function show(r) {
   if (!r) { list(); $("article").hidden = true; return }
   current = r
   $("#saved").className = ""
-  $("#slide").value = 2; $("#slide").oninput()
-  $("#area").hidden = r.id !== pilot
   dirty = false
   list()
   $('article').hidden = !r
   $('#category').textContent = [labels[r.status],r.difficulty,r.coverage.replaceAll('_',' ')].filter(Boolean).join(' · ')
   $('article h1').textContent = r.title
   $('#question').textContent = r.puzzle || r.story?.opening || 'Question pending.'
-  $('#diagram').hidden = $('#record').hidden = r.id !== pilot
   $('details').open = false
-  $('#answer').textContent = (r.id === pilot ? 'Original at 2 units — ' : '') + (r.solution || 'Solution pending verification.')
+  $('#answer').textContent = r.solution || 'Solution pending verification.'
   $('#check').textContent = r.math_check || ''
   const source = r.source || {}
   $('#credit').textContent = source.credit || source.archive || ''
@@ -86,7 +82,7 @@ function show(r) {
 async function load(key) {
   const data = await request('library')
   if (!data) return
-  rows = data.sort((a,b)=>Number(b.id===pilot)-Number(a.id===pilot))
+  rows = data
   $('#login').hidden = true
   $('#browse').hidden = $('main').hidden = $('#add').hidden = false
   $('#logout').hidden = location.port === '8770'
@@ -115,16 +111,6 @@ $('#login').onsubmit = run(async () => {
   if (dirty) { $('#login').hidden = true; $('#browse').hidden = $('main').hidden = $('#add').hidden = $('#logout').hidden = false; $('#saved').textContent = 'Signed in. Save again.' } else await load()
 })
 $('#logout').onclick = run(async () => { await request('/api/logout',{}); location.reload() })
-$('#look').onchange = () => $('#diagram').className = $('#look').value.toLowerCase()
-$('#slide').oninput = () => {
-  const k = Number($('#slide').value)
-  const area = 18 + 2 * (k - 3) ** 2
-  $("#area").textContent = "Preview at " + k + " units — " + area + " of 36. " + (k === 3 ? "Exactly half." : "More than half.")
-  if (current?.id === pilot) $("#question").textContent = k === 2 ? current.puzzle : "The corner offset is now " + k + " units. Does blue cover more than half, exactly half, or less?"
-  $('#offset').value = k
-  $('#square').setAttribute('points',[k,0,6,k,6-k,6,0,6-k].join(' '))
-}
-$('#slide').oninput()
 window.addEventListener('beforeunload',e=>{ if (dirty) {e.preventDefault(); e.returnValue = true} })
 run(load)()
 function toggleLibrary(open) {
